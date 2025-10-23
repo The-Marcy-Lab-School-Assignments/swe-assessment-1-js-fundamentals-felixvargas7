@@ -20,7 +20,7 @@
   - The bugs you found (what's wrong and why)
   - The fixes you implemented
 
-  ADD YOUR LOOM LINK HERE: __________
+  ADD YOUR LOOM LINK HERE: https://www.loom.com/share/9ed9625a9e0e4e6cb6c056bf688cde97?sid=7edaf092-e837-4c22-bb3e-4caf9f912e96
 */
 
 const players = [
@@ -31,8 +31,11 @@ const players = [
 ];
 
 const increaseScore = (name) => {
-  for (let i = 0; i <= players.length; i++) {
-    if (players[i].name = name) {
+  // for i <= players.length, it will result in the loop going one past
+  // the array length, resulting in players[i] giving undefined. To fix, use only < 
+  for (let i = 0; i < players.length; i++) {
+    // "=" is used for assignment, not for equality (equality is "===")
+    if (players[i].name === name) {
       players[i].score += 1;
     }
   }
@@ -52,9 +55,10 @@ const resetAllScores = () => {
     resetSingleScore(player);
   }
 }
-
+// The modification should be on the player property,
+// not on a variable "player" as it is doing now
 const resetSingleScore = (player) => {
-  score = 0;
+  player.score = 0;
 }
 
 const getTopScorer = () => {
