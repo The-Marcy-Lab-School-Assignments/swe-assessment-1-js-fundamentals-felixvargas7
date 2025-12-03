@@ -10,6 +10,7 @@ Write your responses directly in this file. Follow markdown formatting guideline
 
 ```javascript
 const react = (isReuben) => {
+  // Fix: let currentStatus;
   if (isReuben) {
     let currentStatus = "Everything is just fine";
   } else {
@@ -21,6 +22,8 @@ const react = (isReuben) => {
 
 react(true);
 ```
+
+The code above, without running it, will return a reference error. This error is thrown because the **scope** of `currentStatus` is only accessible inside the brackets of the if statement. Attempting to then log this would show a reference error, stating that `currentStatus` is undefined. A simple fix to this would be to declare the variable inside the function so that it has **function scope** and is able to be accessed outside of the if statement.
 
 ### Question 2
 
@@ -151,6 +154,31 @@ We want to avoid mutating the input array itself because we want the function's 
 
 ### Question 8
 
-If I were a developer on an e-commerce website and I wanted to represent a single item in the cart, I'd want to use strings, numbers as data types, because I would need to first describe what the item is, then describe the price with numbers.
+If I were a developer on an e-commerce website and I wanted to represent a single item in the cart, I would use data types such as a **string**, or an **object**. This is because I would want to describe the entire item inside a string, or for better organization I could use an object to better categorize the item via key value pairs, with several key value pairs to describe the name of the item, the price, quantity, etc.
 
-To represent the entire shopping cart holding all items, I would use
+In order to represent the entire shopping cart that holds items, I would use an **array**, since arrays are useful when storing a collection of items, in this case items from an e-commerce website.
+
+```js
+const shoppingCart = [
+  {
+    item: "phone case",
+    price: "$10.98",
+    quantity: "2",
+  },
+  {
+    item: "t-shirt",
+    price: "$12.00",
+    quantity: "1",
+  },
+  {
+    item: "pencil case",
+    price: "$6.50",
+    quantity: "1",
+  },
+  {
+    item: "pencil",
+    price "$20.00"
+    quantity: "100"
+  }
+];
+```
